@@ -127,7 +127,7 @@ const formatDate = (date: string) =>
 //       return "#B91C1C";
 
 //     case "submitted":
-//       return "#1D4ED8";
+//       return "#1D4ED8"
 
 //     default:
 //       return "#525252";
