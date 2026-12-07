@@ -5,6 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { authStorage, logout } from "@/lib/auth-storage";
 import { requestCode, verifyCode } from "@/api/requests/auth";
 import { toast, Toaster } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 type LoginView = "email" | "code";
 
@@ -43,7 +44,7 @@ const LogIn = () => {
       console.error("Failed to send login code:", error);
     },
   });
-
+  const navigate = useNavigate();
   const verifyCodeMutation = useMutation({
     mutationFn: verifyCode,
 
@@ -51,13 +52,17 @@ const LogIn = () => {
       const user = response.data.user;
 
       if (user.role !== "admin" && user.role !== "super_admin") {
-        void logout();
+        // void logout();
         setDigits(["", "", "", "", "", ""]);
         inputRefs.current[0]?.focus();
+        navigate("/home");
+        
         return;
       }
+      navigate("/home");
+      // window.location.href = "/home";
+
       authStorage.setSession(response.data);
-      window.location.href = "/home";
     },
 
     onError: (error) => {
@@ -108,9 +113,7 @@ const LogIn = () => {
     }
   };
 
-  const handleDigitPaste = (
-    event: React.ClipboardEvent<HTMLInputElement>,
-  ) => {
+  const handleDigitPaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
     event.preventDefault();
 
     const pasted = event.clipboardData
@@ -128,9 +131,7 @@ const LogIn = () => {
 
     setDigits(next);
 
-    inputRefs.current[
-      Math.min(pasted.length, digits.length - 1)
-    ]?.focus();
+    inputRefs.current[Math.min(pasted.length, digits.length - 1)]?.focus();
 
     if (pasted.length === digits.length) {
       verifyCodeMutation.mutate({
@@ -242,8 +243,8 @@ const LogIn = () => {
                 </h2>
 
                 <p className="mt-4 text-sm leading-6 text-[#78716C]">
-                  Enter your authorised email address and we&apos;ll send you
-                  a secure login code.
+                  Enter your authorised email address and we&apos;ll send you a
+                  secure login code.
                 </p>
               </div>
 
@@ -306,16 +307,16 @@ const LogIn = () => {
                   </div>
 
                   <p className="text-xs leading-5 text-[#78716C]">
-                    Admin access is restricted to authorised Soibi Fashion
-                    team members. A six-digit verification code will be sent
-                    to your email.
+                    Admin access is restricted to authorised Soibi Fashion team
+                    members. A six-digit verification code will be sent to your
+                    email.
                   </p>
                 </div>
               </div>
 
               <p className="mt-8 text-center text-[11px] leading-5 text-[#A8A29E]">
-                Your verification code expires after a limited time and can
-                only be used once.
+                Your verification code expires after a limited time and can only
+                be used once.
               </p>
             </>
           )}
@@ -343,10 +344,7 @@ const LogIn = () => {
 
                 <p className="mt-4 text-sm leading-6 text-[#78716C]">
                   We sent a 6-digit verification code to{" "}
-                  <span className="font-medium text-[#171411]">
-                    {email}
-                  </span>
-                  .
+                  <span className="font-medium text-[#171411]">{email}</span>.
                 </p>
               </div>
 
@@ -365,9 +363,7 @@ const LogIn = () => {
                     onChange={(event) =>
                       handleDigitChange(index, event.target.value)
                     }
-                    onKeyDown={(event) =>
-                      handleDigitKeyDown(index, event)
-                    }
+                    onKeyDown={(event) => handleDigitKeyDown(index, event)}
                     onPaste={handleDigitPaste}
                     className="h-12 w-12 rounded-md border border-[#DED8D0] bg-white text-center text-xl font-semibold text-[#171411] outline-none transition focus:border-[#C8A96B] focus:ring-1 focus:ring-[#C8A96B]/20 disabled:opacity-60"
                   />
@@ -376,10 +372,7 @@ const LogIn = () => {
 
               {verifyCodeMutation.isPending && (
                 <div className="mt-5 flex justify-center">
-                  <Loader2
-                    size={19}
-                    className="animate-spin text-[#A8864F]"
-                  />
+                  <Loader2 size={19} className="animate-spin text-[#A8864F]" />
                 </div>
               )}
 
@@ -415,17 +408,15 @@ const LogIn = () => {
         </p>
       </div>
       <Toaster
-          position="top-right"
-          richColors
-          toastOptions={{
-            classNames: {
-              success:
-                "!bg-[#EAF7E9] !border !border-[#C9A22733] !text-[black]",
-              error:
-                "!bg-[#FDECEC] !border !border-[#DE0D0D33] !text-[#DE0D0D]",
-            },
-          }}
-        />
+        position="top-right"
+        richColors
+        toastOptions={{
+          classNames: {
+            success: "!bg-[#EAF7E9] !border !border-[#C9A22733] !text-[black]",
+            error: "!bg-[#FDECEC] !border !border-[#DE0D0D33] !text-[#DE0D0D]",
+          },
+        }}
+      />
     </div>
   );
 };

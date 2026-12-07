@@ -144,7 +144,7 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
   const hasUnreadContact = useHasUnreadContact();
 
   return (
-    <div className="flex h-full flex-col bg-[#1A0D25]">
+    <div className="flex h-full p-4! flex-col bg-[#1A0D25]">
       {/* Header */}
       <SheetTrigger asChild>
         <button aria-label="Open menu">

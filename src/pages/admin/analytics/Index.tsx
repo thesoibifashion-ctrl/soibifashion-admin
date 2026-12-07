@@ -118,7 +118,7 @@ const formatDate = (date: string) =>
 
 //     case "processing":
 //     case "reviewing":
-//       return "#A16207";
+//       return "#A16207"
 
 //     case "pending":
 //       return "#6B7280";
@@ -407,7 +407,7 @@ export default function AnalyticsPage() {
             </div>
 
             <h1 className="text-3xl font-semibold tracking-tight text-[#0E0E0E]">
-              Hello, Soibi
+              Hello, Aleva
             </h1>
 
             <p className="mt-1 max-w-xl text-sm text-[#777]">
